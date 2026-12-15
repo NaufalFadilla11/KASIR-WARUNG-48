@@ -3,8 +3,10 @@ const mysql = require('mysql2/promise');
 const crypto = require('crypto');
 
 const cfg = {
-  host: process.env.MYSQL_HOST || '127.0.0.1', port: +process.env.MYSQL_PORT || 3306,
-  user: process.env.MYSQL_USER || 'root', password: process.env.MYSQL_PASSWORD || '',
+  host: process.env.MYSQL_HOST || '127.0.0.1',
+  port: +process.env.MYSQL_PORT || 3306,
+  user: process.env.MYSQL_USER || 'root',
+  password: process.env.MYSQL_PASSWORD || '',
   allowPublicKeyRetrieval: true
 };
 // MySQL di hosting umumnya mewajibkan koneksi terenkripsi: set MYSQL_SSL=true
