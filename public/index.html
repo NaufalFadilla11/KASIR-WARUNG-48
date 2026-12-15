@@ -86,7 +86,7 @@ tr.off td{opacity:.5}#ktbl td input{width:100%;min-width:130px}
 <div class="row"><input id="kn" placeholder="Nama barang" style="flex:1;min-width:180px"><input id="kh" type="number" min="1" placeholder="Harga (Rp)" style="width:140px"><button class="btn" onclick="tambahP()">+ Tambah barang</button></div>
 <div id="kerr" class="warnbox"></div><div class="w"><table id="ktbl"></table></div></section>
 <section class="card"><h3>Riwayat transaksi</h3><div class="w"><table id="riwayat"></table></div></section>
-<section class="card"><h3>Log pengiriman ke Sistem B <small class="mu">setiap percobaan kirim, termasuk yang gagal</small></h3><div class="w"><table id="logkirim"></table></div></section></main></div>
+<section class="card"><h3>Log pengiriman ke AKUNTANSI WARUNG 48 <small class="mu">setiap percobaan kirim, termasuk yang gagal</small></h3><div class="w"><table id="logkirim"></table></div></section></main></div>
 <script>
 const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID'),$=id=>document.getElementById(id);
 let produk=[],cart=[],token=sessionStorage.getItem('token');
