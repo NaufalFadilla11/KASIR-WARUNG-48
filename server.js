@@ -230,5 +230,5 @@ async function kirim(o) {
 app.use((err, req, res, next) => { console.error(err.message); res.status(500).json({ error: 'Terjadi kesalahan di server' }); });
 db.init().then(() => {
   setInterval(proses, 1000);   // event yang tertunda tetap dikirim, juga setelah server kasir dinyalakan ulang
-  app.listen(PORT, '0.0.0.0', () => console.log(`Sistem Kasir berjalan di port ${PORT}`));
+  app.listen(PORT, '0.0.0.0', () => console.log(`Sistem Kasir berjalan di port ${PORT} (database MySQL)`));
 }).catch(e => { console.error('Gagal terhubung ke MySQL: ' + e.message + '\nPastikan MySQL di Laragon sudah menyala (Start All).'); process.exit(1); });
