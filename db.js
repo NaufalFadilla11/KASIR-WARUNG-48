@@ -5,7 +5,6 @@ const crypto = require('crypto');
 const cfg = {
   host: process.env.MYSQL_HOST || '127.0.0.1', port: +process.env.MYSQL_PORT || 3306,
   user: process.env.MYSQL_USER || 'root', password: process.env.MYSQL_PASSWORD || '',   // bawaan Laragon: root tanpa password
-  family: 0
 };
 // MySQL di hosting umumnya mewajibkan koneksi terenkripsi: set MYSQL_SSL=true
 if (process.env.MYSQL_SSL === 'true') cfg.ssl = { rejectUnauthorized: process.env.MYSQL_SSL_STRICT !== 'false' };
