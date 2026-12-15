@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><title>Sistem Kasir</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:dark;--bg:#0a0a0b;--bd:#2b2b30;--tx:#f4f1ea;--mu:#9a9aa3;--r:#c8102e;--r2:#ef233c;--rd:#6e0a1a;--g:#d4af37;--g2:#f6d365;--gd:#8a6d1b}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);min-height:100vh;background:radial-gradient(1100px 480px at 85% -10%,#4a081833,transparent),var(--bg)}
+.bar{position:relative;display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:linear-gradient(120deg,#000,#3b0610 55%,var(--rd));border-bottom:2px solid var(--gd);box-shadow:0 4px 18px #000a}
+.bar::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:linear-gradient(90deg,transparent,var(--g2),transparent);background-size:200% 100%;animation:shine 3.5s linear infinite}
+.bar>div:first-child b{display:block;font:700 19px Georgia,"Times New Roman",serif;letter-spacing:.06em;color:var(--g2)}.bar small{color:#d9c88a}
+.who{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.who b{font:600 15px system-ui,sans-serif;color:#fff}
+main{max-width:1080px;margin:20px auto;padding:0 16px}
+.cols{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-bottom:16px}@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.card{background:linear-gradient(180deg,#18181b,#121214);border:1px solid var(--bd);border-radius:14px;padding:18px;box-shadow:0 10px 28px #0009}
+h3{margin:0 0 12px;font-size:16px;color:var(--g2);letter-spacing:.03em}.row{display:flex;gap:8px;flex-wrap:wrap}
+select,input{font:inherit;padding:9px 12px;border:1px solid #3a3a41;border-radius:10px;background:#0e0e10;color:var(--tx)}input::placeholder{color:#6b6b73}
+select:focus,input:focus{outline:2px solid var(--g);outline-offset:0;border-color:var(--g)}
+.btn{font:inherit;font-weight:700;padding:9px 16px;border:0;border-radius:10px;color:#fff;cursor:pointer;background:linear-gradient(180deg,var(--r2),var(--r));box-shadow:0 2px 10px #c8102e55;transition:transform .15s,box-shadow .15s,filter .15s}
+.btn:hover{box-shadow:0 0 0 2px var(--g),0 6px 18px #c8102e66;filter:brightness(1.08)}.btn:active{transform:scale(.97)}
+.btn.big{width:100%;padding:13px;font-size:16px;margin-top:12px;color:#17130a;background:linear-gradient(180deg,var(--g2),var(--g));box-shadow:0 4px 16px #d4af3740}
+.btn.big:hover{box-shadow:0 0 0 2px var(--r2),0 6px 20px #d4af3760}
+.ghost{font:inherit;padding:6px 12px;border:1px solid #d4af3780;border-radius:8px;background:#ffffff0d;color:var(--g2);cursor:pointer;transition:.15s}.ghost:hover{background:#d4af3726}
+.ghost.sm{border-color:#3a3a41;background:#1b1b1f;color:var(--tx);padding:3px 10px;font-size:13px;margin-left:6px}.ghost.sm:hover{border-color:var(--g);color:var(--g2)}
+.warnbox{margin:10px 0 0;padding:9px 12px;border-radius:10px;background:#2a1f08;border:1px solid #6b5514;color:var(--g2);font-size:14px}#err:empty{display:none}
+table{border-collapse:collapse;width:100%;margin-top:12px}th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#b8962e;text-align:left}
+td,th{padding:9px 8px;border-bottom:1px solid #26262a}tr:hover td{background:#ffffff06}.r{text-align:right}.empty{text-align:center;color:var(--mu);padding:22px}
+.dsk{display:flex;align-items:center;gap:10px;margin-top:14px;color:var(--mu);font-weight:400}.dsk input{width:84px;margin:0}
+.ln{display:flex;justify-content:space-between;padding:5px 0;color:var(--mu)}
+.ln.tot{color:var(--tx);font-size:21px;font-weight:700;border-top:2px dashed #3a3a41;margin-top:6px;padding-top:10px}.ln.tot span:last-child{color:var(--g2);text-shadow:0 0 14px #d4af3755}
+label{display:block;margin-top:12px;font-weight:600;font-size:14px;color:#cfcfd6}label input{display:block;width:100%;margin-top:6px}
+#kmb{margin-top:10px;font-weight:700;font-size:18px;color:var(--g2)}#kmb.kurang{color:#ff6b7d}#kmb:empty{display:none}
+#struk{max-width:330px;margin:16px auto 0;padding:0 20px 22px;background:#fffdf4;color:#1f1f1c;font:13px/1.5 ui-monospace,"Courier New",monospace;border-radius:0 0 8px 8px;border-top:6px solid var(--r);box-shadow:0 0 0 1px var(--gd),0 10px 26px #000c}
+#struk hr{border:0;border-top:1px dashed #b3ab92;margin:10px 0}#struk hr.d{border-top:2px solid #1f1f1c}
+.sh{text-align:center;padding-top:16px}.sh .si{font-size:26px}.sh b{display:block;font-size:17px;letter-spacing:.14em;color:#8f0b20}.sh span{color:#6b665a;font-size:12px}
+.sr{display:flex;justify-content:space-between;gap:12px}.sr span:last-child{text-align:right;white-space:nowrap}
+.sit{margin-top:6px;font-weight:700}.sr.tot{font-size:17px;font-weight:700}.sr.kb{font-weight:700}.sr.mu{color:#6b665a;font-size:12px}
+.sf{text-align:center;color:#6b665a;font-size:12px;line-height:1.6;padding-top:2px}
+.b{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:700}
+.b.POSTED{background:#3a2f0a;color:var(--g2);border:1px solid #6b5514}.b.PENDING{background:#26262b;color:#c9c9d1;border:1px solid #3a3a41}
+.b.RETRY{background:#3b2305;color:#fb923c;border:1px solid #7a4a10}.b.GAGAL{background:#3d0a12;color:#ff6b7d;border:1px solid #7a1a28}
+.w{overflow-x:auto}.mu{color:var(--mu);font-size:14px}.bad{color:#ff6b7d}
+.center{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:radial-gradient(circle at 30% 20%,#4a0816,#000 70%)}
+.login{width:100%;max-width:360px;text-align:center;padding:28px;border-color:var(--gd);box-shadow:0 0 0 1px #000,0 0 40px #c8102e33,0 20px 50px #000}
+.login .logo{font-size:42px;filter:drop-shadow(0 0 12px #d4af3777)}.login h2{margin:4px 0;font:700 24px Georgia,serif;letter-spacing:.06em;color:var(--g2)}.login label{text-align:left}.login .btn{width:100%;margin-top:16px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes pulse{50%{opacity:.45}}@keyframes shine{from{background-position:200% 0}to{background-position:-200% 0}}
+@keyframes flashrow{from{background:#d4af3740}to{background:transparent}}@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes slidedown{from{opacity:0;transform:translateY(-16px) scaleY(.94)}to{opacity:1;transform:none}}
+.card,.login{animation:fadeUp .5s both}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.pc{font:inherit;color:var(--tx);border:1px solid var(--bd);border-radius:16px;padding:16px 10px;text-align:center;background:linear-gradient(180deg,#1d1d21,#141416);cursor:pointer;transition:transform .18s,box-shadow .18s,border-color .18s;animation:fadeUp .5s both}
+.pc:hover{transform:translateY(-4px);border-color:var(--g);box-shadow:0 0 0 1px var(--g),0 10px 24px #c8102e44}.pc:active{transform:scale(.94)}
+.pc .em{font-size:38px;display:block;margin-bottom:4px;transition:transform .25s}.pc:hover .em{transform:scale(1.18) rotate(-6deg)}
+.pc b{display:block;font-size:14px}.pc span:last-child{color:var(--g2);font-weight:700}
+.qb{width:26px;height:26px;border-radius:8px;border:1px solid #3a3a41;background:#1b1b1f;cursor:pointer;font-weight:700;color:var(--g2);transition:.15s}.qb:hover{border-color:var(--g);background:#2a2208}.qb:active{transform:scale(.88)}
+.qn{display:inline-block;min-width:24px;text-align:center;font-weight:700}tr.pop td{animation:flashrow .8s}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.quick:empty{display:none}
+.qk{font:inherit;font-size:13px;font-weight:600;padding:5px 12px;border:1px solid var(--gd);border-radius:99px;background:#1b1b1f;color:var(--g2);cursor:pointer;transition:.15s}.qk:hover{background:var(--g);color:#17130a}
+.b.RETRY,.b.PENDING{animation:pulse 1.4s infinite}#struk.in{animation:slidedown .55s ease}
+.okov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#000d;z-index:50}.okov.show{display:flex;animation:fade .25s}
+.okc{background:linear-gradient(180deg,#1c1c20,#111113);border:1px solid var(--g);border-radius:20px;padding:28px 42px;text-align:center;box-shadow:0 0 50px #d4af3740;animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.okc svg{width:84px;height:84px;fill:none;stroke:var(--g2);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.okc circle{stroke-dasharray:151;stroke-dashoffset:151;animation:draw .6s .1s forwards}.okc path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw .4s .55s forwards}
+.okc b{display:block;font-size:20px;color:var(--g2)}.okc span{color:var(--mu)}
+tr.off td{opacity:.5}#ktbl td input{width:100%;min-width:130px}
+@media print{body{background:#fff}body *{visibility:hidden}#struk,#struk *{visibility:visible}#struk{position:absolute;top:0;left:0;right:0;margin:0 auto;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="login" class="center" hidden><div class="card login"><div class="logo">🧾</div><h2>Sistem Kasir</h2><p class="mu">Masuk untuk mulai berjualan</p>
+<label>Username<input id="u" autocomplete="username"></label>
+<label>Password<input id="p" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')masuk()"></label>
+<button class="btn" onclick="masuk()">Masuk</button><p id="lerr" class="bad"></p></div></div>
+<div id="app" hidden>
+<header class="bar"><div><b>🧾 Sistem Kasir</b><small>Sistem A · Toko Contoh</small></div><div class="who">👤 <b id="nm" style="display:inline"></b> <button class="ghost" onclick="toggleKelola()">📦 Kelola Barang</button> <button class="ghost" onclick="keluar()">Keluar</button></div></header>
+<main><div class="cols">
+<section class="card"><h3>Pilih produk <small class="mu">ketuk untuk menambah</small></h3><div id="err" class="warnbox"></div><div id="grid" class="pg"></div></section>
+<section class="card"><h3>Pesanan</h3><table id="cart"></table>
+<label class="dsk">Diskon (%)<input id="dsk" type="number" min="0" max="100" value="0" oninput="draw()"></label>
+<div id="sum"></div>
+<label>Uang diterima (Rp)<input id="byr" type="number" min="0" oninput="draw()"></label><div id="quick" class="quick"></div><div id="kmb"></div>
+<button class="btn big" onclick="bayar()">Bayar &amp; cetak struk</button><div id="struk" hidden></div></section></div>
+<div id="ok" class="okov"></div>
+<section class="card" id="kelolaP" hidden><h3>Kelola barang</h3>
+<p class="mu">Harga sudah termasuk PPN 11%. Saat barang baru ditambah atau namanya diubah, akun pendapatannya dibuat atau diperbarui otomatis di Sistem B (Sistem B harus aktif).</p>
+<div class="row"><input id="kn" placeholder="Nama barang" style="flex:1;min-width:180px"><input id="kh" type="number" min="1" placeholder="Harga (Rp)" style="width:140px"><button class="btn" onclick="tambahP()">+ Tambah barang</button></div>
+<div id="kerr" class="warnbox"></div><div class="w"><table id="ktbl"></table></div></section>
+<section class="card"><h3>Riwayat transaksi</h3><div class="w"><table id="riwayat"></table></div></section>
+<section class="card"><h3>Log pengiriman ke Sistem B <small class="mu">setiap percobaan kirim, termasuk yang gagal</small></h3><div class="w"><table id="logkirim"></table></div></section></main></div>
+<script>
+const rp=n=>'Rp'+Math.round(n).toLocaleString('id-ID'),$=id=>document.getElementById(id);
+let produk=[],cart=[],token=sessionStorage.getItem('token');
+async function api(url,opt={}){ // semua panggilan membawa token login
+ const r=await fetch(url,{...opt,headers:{'Content-Type':'application/json',Authorization:'Bearer '+token}});
+ if(r.status===401&&url!=='/api/login'){keluar();throw new Error('sesi berakhir')}return r}
+async function masuk(){const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:$('u').value,password:$('p').value})});
+ const d=await r.json();if(!r.ok){$('lerr').textContent=d.error;return}
+ token=d.token;sessionStorage.setItem('token',token);sessionStorage.setItem('nama',d.nama);mulai()}
+function keluar(){sessionStorage.clear();token=null;cart=[];$('app').hidden=true;$('login').hidden=false}
+async function mulai(){$('login').hidden=true;$('app').hidden=false;$('nm').textContent=sessionStorage.getItem('nama');
+ await muatProduk();
+ draw();riwayat()}
+async function tambah(kode){const qty=1;
+ const v=await api('/api/validasi/'+kode); // cek sinkron ke Sistem B
+ if(v.status===502)$('err').textContent='⚠ '+((await v.json().catch(()=>({}))).error||'Sistem akuntansi tidak terhubung')+'. Penjualan tetap dicatat, jurnal dikirim menyusul.';
+ else if(!v.ok){$('err').textContent=(await v.json()).error||'Kode tidak valid di akuntansi';return}
+ else $('err').textContent='';
+ const c=cart.find(x=>x.kode===kode);c?c.qty+=qty:cart.push({kode,qty});flash=kode;draw()}
+function totals(){const sub=cart.reduce((s,c)=>s+produk.find(p=>p.kode===c.kode).harga*c.qty,0),
+ d=Math.round(sub*(+$('dsk').value||0))/100,t=sub-d,pj=t*0.11/1.11;return{sub,d,pj,t}}
+function draw(){$('cart').innerHTML='<tr><th>Item<th class=r>Qty<th class=r>Subtotal</tr>'+cart.map(c=>{const p=produk.find(x=>x.kode===c.kode);
+ return `<tr class="${c.kode===flash?'pop':''}"><td>${p.nama}<td class=r><button class=qb onclick="ubah('${c.kode}',-1)">−</button><span class=qn>${c.qty}</span><button class=qb onclick="ubah('${c.kode}',1)">+</button><td class=r>${rp(p.harga*c.qty)}</tr>`}).join('')+(cart.length?'':'<tr><td colspan=3 class=empty>Belum ada item. Pilih produk lalu klik Tambah.</tr>');
+ const h=totals();$('sum').innerHTML=`<div class=ln><span>Subtotal</span><span>${rp(h.sub)}</span></div><div class=ln><span>Diskon</span><span>- ${rp(h.d)}</span></div><div class='ln tot'><span>Total bayar</span><span id=tot>${rp(h.t)}</span></div><div class=ln><span>Sudah termasuk PPN 11%</span><span>${rp(h.pj)}</span></div>`;
+ tween($('tot'),prevTot,h.t);prevTot=h.t;flash=null;quickCash(h);const b=+$('byr').value||0;$('kmb').className=(b&&b<h.t-0.005)?'kurang':'';$('kmb').textContent=b?(b>=h.t-0.005?'Kembalian '+rp(b-h.t):'Kurang '+rp(h.t-b)):''}
+async function bayar(){if(!cart.length)return;
+ const r=await api('/api/transaksi',{method:'POST',body:JSON.stringify({items:cart,diskon_persen:+$('dsk').value||0,bayar:+$('byr').value})});
+ const t=await r.json();if(!r.ok){$('err').textContent=t.error;return}
+ $('err').textContent='';$('struk').hidden=false;$('struk').classList.remove('in');void $('struk').offsetWidth;$('struk').classList.add('in');
+ const R=(x,y,c='')=>`<div class="sr ${c}"><span>${x}</span><span>${y}</span></div>`;
+ const wk=new Date(t.waktu).toLocaleString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jakarta'})+' WIB';
+ $('struk').innerHTML=`<div class="sh"><div class="si">🧾</div><b>TOKO CONTOH</b><span>Struk Pembayaran</span></div><hr>`+R('No',t.id)+R('Tanggal',wk)+R('Kasir',t.kasir)+'<hr>'+
+  t.items.map(i=>`<div class="sit">${i.nama}</div>`+R(`${i.qty} x ${rp(i.harga)}`,rp(i.qty*i.harga))).join('')+'<hr>'+
+  R('Subtotal',rp(t.subtotal))+R('Diskon','- '+rp(t.diskon))+'<hr class="d">'+R('TOTAL',rp(t.total),'tot')+R('PPN 11% (sudah termasuk)',rp(t.pajak),'mu')+R('Tunai',rp(t.bayar))+R('Kembali',rp(t.kembalian),'kb')+
+  '<hr><div class="sf">Terima kasih<br>atas kunjungan Anda</div>';
+ sukses(t);cart=[];$('byr').value='';draw();setTimeout(()=>window.print(),1800);setTimeout(riwayat,2500);setTimeout(riwayat,9000)}
+async function riwayat(){const l=await (await api('/api/transaksi')).json();
+ $('riwayat').innerHTML='<tr><th>ID<th>Kasir<th class=r>Total<th>Sinkron ke B</tr>'+l.map(t=>`<tr><td>${t.id}<td>${t.kasir||'-'}<td class=r>${rp(t.total)}<td><span class="b ${t.sync_status}">${t.sync_status}</span> <button class="ghost sm" onclick="ulang('${t.id}')">Kirim ulang</button></tr>`).join('');logKirim()}
+async function logKirim(){const l=await (await api('/api/integrasi/log')).json();const K={BERHASIL:'POSTED',DUPLIKAT:'POSTED',TERPUTUS:'RETRY',ERROR:'RETRY',DITOLAK:'GAGAL'};
+ $('logkirim').innerHTML='<tr><th>Waktu (WIB)<th>Transaksi<th>Percobaan<th>Hasil<th>Keterangan</tr>'+(l.length?l.map(x=>`<tr><td>${new Date(x.waktu).toLocaleString('id-ID',{timeZone:'Asia/Jakarta',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',second:'2-digit'})}<td>${x.transaksi_id}<td>${x.percobaan}<td><span class="b ${K[x.hasil]||'PENDING'}">${x.hasil}</span><td>${esc(x.pesan||'')}</tr>`).join(''):'<tr><td colspan=5 class=empty>Belum ada pengiriman.</tr>')}
+async function ulang(id){await api(`/api/transaksi/${id}/kirim-ulang`,{method:'POST'});setTimeout(riwayat,2500)}
+const EM={'BRG-001':'☕','BRG-002':'🍞','BRG-003':'💧','BRG-004':'🍜'};let prevTot=0,flash=null;
+const raf=window.requestAnimationFrame?f=>window.requestAnimationFrame(f):f=>setTimeout(f,16);
+function tween(el,a,b){if(!el)return;const t0=Date.now();(function f(){const k=Math.min(1,(Date.now()-t0)/450);el.textContent=rp(a+(b-a)*(1-Math.pow(1-k,3)));if(k<1)raf(f)})()}
+function ubah(kode,d){const c=cart.find(x=>x.kode===kode);if(!c)return;c.qty+=d;if(c.qty<=0)cart=cart.filter(x=>x!==c);draw()}
+function quickCash(h){$('quick').innerHTML=h.t>0?[['Uang pas',Math.ceil(h.t)],...[20000,50000,100000].filter(n=>n>=h.t).map(n=>[rp(n),n])].map(([l,n])=>`<button class="qk" onclick="$('byr').value=${n};draw()">${l}</button>`).join(''):''}
+function sukses(t){const o=$('ok');o.innerHTML=`<div class="okc"><svg viewBox="0 0 52 52"><circle cx="26" cy="26" r="24"/><path d="M14 27l8 8 16-17"/></svg><b>Pembayaran berhasil</b><span>Kembalian ${rp(t.kembalian)}</span></div>`;o.className='okov show';setTimeout(()=>o.className='okov',1700)}
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+async function muatProduk(){produk=await (await api('/api/produk')).json();cart=cart.filter(c=>produk.some(p=>p.kode===c.kode));$('grid').innerHTML=produk.map((p,i)=>`<button class="pc" style="animation-delay:${i*70}ms" onclick="tambah('${p.kode}')"><span class="em">${EM[p.kode]||'🛒'}</span><b>${p.nama}</b><span>${rp(p.harga)}</span></button>`).join('');}
+function toggleKelola(){const k=$('kelolaP');k.hidden=!k.hidden;if(!k.hidden){kelola();k.scrollIntoView({behavior:'smooth'})}}
+async function kelola(){const l=await (await api('/api/produk?semua=1')).json();
+ $('ktbl').innerHTML='<tr><th>Kode<th>Nama<th class=r>Harga<th>Akun di B<th>Status<th></tr>'+l.map(p=>`<tr${p.aktif?'':' class=off'}><td>${p.kode}<td><input id="n_${p.kode}" value="${esc(p.nama)}"><td class=r><input id="h_${p.kode}" type="number" min="1" value="${p.harga}" style="width:110px"><td>${p.kode_akun||'-'}<td><span class="b ${p.aktif?'POSTED':'GAGAL'}">${p.aktif?'Aktif':'Nonaktif'}</span><td><button class="ghost sm" onclick="simpanP('${p.kode}')">Simpan</button><button class="ghost sm" onclick="hapusP('${p.kode}')">Hapus</button>${p.aktif?'':`<button class="ghost sm" onclick="aktifP('${p.kode}')">Aktifkan</button>`}</tr>`).join('')}
+async function kcall(url,method,body){$('kerr').textContent='';const r=await api(url,{method,body:body?JSON.stringify(body):undefined});const d=await r.json().catch(()=>({}));
+ if(!r.ok){$('kerr').textContent=d.error||'Gagal';return null}await muatProduk();draw();await kelola();return d}
+async function tambahP(){const d=await kcall('/api/produk','POST',{nama:$('kn').value,harga:$('kh').value});if(d){$('kn').value='';$('kh').value=''}}
+function simpanP(k){kcall('/api/produk/'+k,'PUT',{nama:$('n_'+k).value,harga:$('h_'+k).value})}
+async function hapusP(k){if(!confirm('Hapus barang '+k+'?'))return;const d=await kcall('/api/produk/'+k,'DELETE');if(d&&d.message)$('kerr').textContent=d.message}
+function aktifP(k){kcall('/api/produk/'+k,'PUT',{aktif:true})}
+setInterval(()=>{if(token&&!$('app').hidden)riwayat().catch(()=>{})},3000); // status sinkron diperbarui otomatis
+token?mulai().catch(()=>{}):$('login').hidden=false;
+</script></body></html>
