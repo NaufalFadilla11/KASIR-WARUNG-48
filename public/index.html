@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><title>Sistem Kasir</title>
+<html lang="id"><head><meta charset="utf-8"><title>KASIR WARUNG 48</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 :root{color-scheme:dark;--bg:#0a0a0b;--bd:#2b2b30;--tx:#f4f1ea;--mu:#9a9aa3;--r:#c8102e;--r2:#ef233c;--rd:#6e0a1a;--g:#d4af37;--g2:#f6d365;--gd:#8a6d1b}
@@ -67,12 +67,12 @@ tr.off td{opacity:.5}#ktbl td input{width:100%;min-width:130px}
 @media print{body{background:#fff}body *{visibility:hidden}#struk,#struk *{visibility:visible}#struk{position:absolute;top:0;left:0;right:0;margin:0 auto;box-shadow:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
-<div id="login" class="center" hidden><div class="card login"><div class="logo">🧾</div><h2>Sistem Kasir</h2><p class="mu">Masuk untuk mulai berjualan</p>
+<div id="login" class="center" hidden><div class="card login"><div class="logo">🧾</div><h2>KASIR WARUNG 48</h2><p class="mu">Masuk untuk mulai berjualan</p>
 <label>Username<input id="u" autocomplete="username"></label>
 <label>Password<input id="p" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')masuk()"></label>
 <button class="btn" onclick="masuk()">Masuk</button><p id="lerr" class="bad"></p></div></div>
 <div id="app" hidden>
-<header class="bar"><div><b>🧾 Sistem Kasir</b><small>Sistem A · Toko Contoh</small></div><div class="who">👤 <b id="nm" style="display:inline"></b> <button class="ghost" onclick="toggleKelola()">📦 Kelola Barang</button> <button class="ghost" onclick="keluar()">Keluar</button></div></header>
+<header class="bar"><div><b>🧾 KASIR WARUNG 48</b><small></small></div><div class="who">👤 <b id="nm" style="display:inline"></b> <button class="ghost" onclick="toggleKelola()">📦 Kelola Barang</button> <button class="ghost" onclick="keluar()">Keluar</button></div></header>
 <main><div class="cols">
 <section class="card"><h3>Pilih produk <small class="mu">ketuk untuk menambah</small></h3><div id="err" class="warnbox"></div><div id="grid" class="pg"></div></section>
 <section class="card"><h3>Pesanan</h3><table id="cart"></table>
@@ -118,7 +118,7 @@ async function bayar(){if(!cart.length)return;
  $('err').textContent='';$('struk').hidden=false;$('struk').classList.remove('in');void $('struk').offsetWidth;$('struk').classList.add('in');
  const R=(x,y,c='')=>`<div class="sr ${c}"><span>${x}</span><span>${y}</span></div>`;
  const wk=new Date(t.waktu).toLocaleString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jakarta'})+' WIB';
- $('struk').innerHTML=`<div class="sh"><div class="si">🧾</div><b>TOKO CONTOH</b><span>Struk Pembayaran</span></div><hr>`+R('No',t.id)+R('Tanggal',wk)+R('Kasir',t.kasir)+'<hr>'+
+ $('struk').innerHTML=`<div class="sh"><div class="si">🧾</div><b>WARUNG 48<</b><span>Struk Pembayaran</span></div><hr>`+R('No',t.id)+R('Tanggal',wk)+R('Kasir',t.kasir)+'<hr>'+
   t.items.map(i=>`<div class="sit">${i.nama}</div>`+R(`${i.qty} x ${rp(i.harga)}`,rp(i.qty*i.harga))).join('')+'<hr>'+
   R('Subtotal',rp(t.subtotal))+R('Diskon','- '+rp(t.diskon))+'<hr class="d">'+R('TOTAL',rp(t.total),'tot')+R('PPN 11% (sudah termasuk)',rp(t.pajak),'mu')+R('Tunai',rp(t.bayar))+R('Kembali',rp(t.kembalian),'kb')+
   '<hr><div class="sf">Terima kasih<br>atas kunjungan Anda</div>';
